@@ -1,601 +1,125 @@
 <!DOCTYPE html>
-
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <link href="./img/favicon.jpeg" rel="shortcut icon" type="image/png" />
-    <link
-      crossorigin="anonymous"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css"
-      integrity="sha512-1sCRPdkRXhBV2PBLUdRb4tMg1w2YPf37qatUFeS7zlBy7jJI8Lf4VHwWfZZfpXtYSLy85pkm9GaYVYMfw5BC1A=="
-      referrerpolicy="no-referrer"
-      rel="stylesheet"
-    />
-    <title>Carlos Klema portfolio</title>
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#10191c" name="theme-color" />
+    <meta content="Carlos Emanuel Klema · Full Stack Developer. Aplicaciones web, SPA y PWA con React, Node.js y PostgreSQL." name="description" />
+    <link href="./img/favicon.jpeg" rel="icon" type="image/jpeg" />
+    <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" rel="stylesheet" />
     <link href="estilo.css" rel="stylesheet" />
+    <title>Carlos Klema · Full Stack Developer</title>
   </head>
   <body>
-    <!-- MENU ENCABEZADO -->
-    <div class="contenedor-header">
-      <header>
-        <div class="logo">
-          <a href="#">DoutNik</a>
-        </div>
-        <nav id="nav">
-          <ul>
-            <li>
-              <a data-i18n="home" href="#inicio" onclick="seleccionar()"
-                >HOME</a
-              >
-            </li>
-            <li>
-              <a data-i18n="about_me" href="#sobremi" onclick="seleccionar()"
-                >ABOUT ME</a
-              >
-            </li>
-            <li>
-              <a data-i18n="skills" href="#skills" onclick="seleccionar()"
-                >SKILLS</a
-              >
-            </li>
-            <li>
-              <a
-                data-i18n="curriculum"
-                href="#curriculum"
-                onclick="seleccionar()"
-                >CURRICULUM</a
-              >
-            </li>
-            <li>
-              <a data-i18n="portfolio" href="#portfolio" onclick="seleccionar()"
-                >PORTFOLIO</a
-              >
-            </li>
-          </ul>
+    <a class="skip-link" data-i18n="skip_to_content" href="#main-content">Ir al contenido</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a aria-label="Carlos Klema" class="logo" href="#inicio">DoutNik<span>.</span></a>
+        <nav aria-label="Navegación principal" id="nav">
+          <a data-i18n="nav_home" href="#inicio">Inicio</a>
+          <a data-i18n="nav_about" href="#sobre-mi">Sobre mí</a>
+          <a data-i18n="nav_experience" href="#experiencia">Experiencia</a>
+          <a data-i18n="nav_projects" href="#proyectos">Proyectos</a>
+          <a data-i18n="nav_contact" href="#contacto">Contacto</a>
         </nav>
-        <select
-          id="languageSwitcher"
-          style="margin-left: 1rem; padding: 0.3rem"
-        >
-          <option value="en">EN</option>
-          <option value="es">ES</option>
-          <option value="pt">PT</option>
-        </select>
+        <div class="header-actions">
+          <label class="language-label" for="languageSwitcher"><span class="sr-only" data-i18n="language">Idioma</span><i aria-hidden="true" class="fa-solid fa-globe"></i></label>
+          <select aria-label="Idioma" id="languageSwitcher"><option value="es">ES</option><option value="en">EN</option><option value="pt">PT</option></select>
+          <button aria-controls="nav" aria-expanded="false" class="menu-button" id="menuButton" type="button"><span class="sr-only" data-i18n="menu">Abrir menú</span><i aria-hidden="true" class="fa-solid fa-bars"></i></button>
+        </div>
+      </div>
+    </header>
 
-        <div class="nav-responsive" onclick="mostrarOcultarMenu()">
-          <i class="fa-solid fa-bars"></i>
-        </div>
-      </header>
-    </div>
-    <!-- SECCION INICIO -->
-    <section class="inicio" id="inicio">
-      <div class="contenido-banner">
-        <div class="contenedor-img">
-          <img alt="" src="img/hero.png" />
-        </div>
-        <h1>CARLOS EMANUEL KLEMA</h1>
-        <h2>Full Stack Developer</h2>
-        <div class="redes">
-          <a href="https://www.facebook.com/charly.klema.9/" target="_blank"
-            ><i class="fa-brands fa-facebook-f"></i
-          ></a>
-          <a href="https://twitter.com/charlyklema" target="_blank"
-            ><i class="fa-solid fa-x"></i
-          ></a>
-          <a href="https://github.com/DoutNik" target="_blank"
-            ><i class="fa-brands fa-github"></i
-          ></a>
-          <a href="https://www.linkedin.com/in/doutnik/" target="_blank"
-            ><i class="fa-brands fa-linkedin-in"></i
-          ></a>
-          <a href="https://www.instagram.com/charlyklema/" target="_blank"
-            ><i class="fa-brands fa-instagram"></i
-          ></a>
-        </div>
-      </div>
-    </section>
-    <!-- SECCION SOBRE MI -->
-    <section class="sobremi" id="sobremi">
-      <div class="contenido-seccion">
-        <h2 data-i18n="about_me_title">About me</h2>
-        <p data-i18n="about_me_text">
-          <span>Hi there, I'm Charly Klema.</span> A passionate Full Stack Web
-          Developer with expertise in JavaScript, React, Redux, Node.js,
-          PostgreSQL, Sequelize, Express, and Socket.io. My adaptability and
-          persistent focus combine with effective communication skills, ensuring
-          outstanding performance in innovative technological projects. Ready to
-          contribute to success and continuous growth in the IT world.
-        </p>
-        <div class="fila">
-          <!-- datos personales -->
-          <div class="col">
-            <h3 data-i18n="personal_data">Personal Data</h3>
-            <ul>
-              <li>
-                <strong data-i18n="birthday">Birthday</strong>
-                11-12-1999
-              </li>
-              <li>
-                <strong data-i18n="phone">Phone</strong>
-                (+54) 3541 695544 / (+55) 48 9927-5501
-              </li>
-              <li>
-                <strong data-i18n="email">Email</strong>
-                carlosklema@hotmail.com
-              </li>
-              <li>
-                <strong data-i18n="address">Address</strong>
-                Villa Carlos Paz - Córdoba, Argentina
-              </li>
-              <li>
-                <strong data-i18n="position">Cargo</strong>
-                <span data-i18n="open_to_work">Open to work</span>
-              </li>
-            </ul>
+    <main id="main-content">
+      <section class="hero" id="inicio">
+        <div class="hero-glow hero-glow-one"></div><div class="hero-glow hero-glow-two"></div>
+        <div class="hero-inner">
+          <div class="hero-copy reveal">
+            <p class="eyebrow"><span></span><span data-i18n="hero_eyebrow">Disponible para nuevos desafíos</span></p>
+            <h1>Carlos Emanuel <em>Klema</em></h1>
+            <p class="hero-role" data-i18n="hero_role">Desarrollador Full Stack</p>
+            <p class="hero-description" data-i18n="hero_description">Creo productos web claros, útiles y escalables, desde la interfaz hasta la base de datos.</p>
+            <div class="hero-actions"><a class="button button-primary" data-i18n="hero_cta_projects" href="#proyectos">Ver proyectos</a><a class="button button-ghost" data-i18n="hero_cta_contact" href="#contacto">Hablemos</a></div>
+            <div aria-label="Perfiles profesionales" class="social-links">
+              <a aria-label="GitHub" href="https://github.com/DoutNik" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i></a>
+              <a aria-label="LinkedIn" href="https://www.linkedin.com/in/doutnik/" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a aria-label="Enviar correo" href="mailto:carlosklema@hotmail.com"><i class="fa-solid fa-envelope"></i></a>
+            </div>
           </div>
-          <!-- intereses -->
-          <div class="col">
-            <h3 data-i18n="interest">Interest</h3>
-            <div class="contenedor-intereses">
-              <div class="interes">
-                <i class="fa-solid fa-gamepad"></i>
-                <span data-i18n="games">GAMES</span>
-              </div>
-              <div class="interes">
-                <i class="fa-solid fa-headphones"></i>
-                <span data-i18n="music">MUSIC</span>
-              </div>
-              <div class="interes">
-                <i class="fa-solid fa-plane"></i>
-                <span data-i18n="travel">TRAVEL</span>
-              </div>
-              <div class="interes">
-                <i class="fa-brands fa-windows"></i>
-                <span data-i18n="windows">WINDOWS</span>
-              </div>
-              <div class="interes">
-                <i class="fa-solid fa-person-hiking"></i>
-                <span data-i18n="sports">SPORTS</span>
-              </div>
-              <div class="interes">
-                <i class="fa-solid fa-book"></i>
-                <span data-i18n="books">BOOKS</span>
-              </div>
-              <div class="interes">
-                <i class="fa-solid fa-motorcycle"></i>
-                <span data-i18n="bikes">BIKES</span>
-              </div>
-              <div class="interes">
-                <i class="fa-solid fa-camera"></i>
-                <span data-i18n="photos">FOTOS</span>
-              </div>
+          <div aria-hidden="true" class="hero-visual reveal">
+            <div class="portrait-ring"></div><div class="portrait-card"><img alt="" src="img/hero.png" /></div>
+            <div class="floating-card floating-card-top"><i class="fa-solid fa-layer-group"></i><span>SPA · PWA</span></div>
+            <div class="floating-card floating-card-bottom"><i class="fa-solid fa-code"></i><span>React · Node.js</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section about" id="sobre-mi">
+        <div class="section-inner about-grid">
+          <div class="section-heading reveal"><p class="section-kicker" data-i18n="about_kicker">Perfil</p><h2 data-i18n="about_title">Tecnología con foco en las personas.</h2></div>
+          <div class="about-content reveal">
+            <p class="lead" data-i18n="about_lead">Soy desarrollador Full Stack con experiencia práctica creando SPA y PWA. Combino una mirada de producto con una base técnica en front-end, back-end y datos para convertir ideas en experiencias simples de usar.</p>
+            <p data-i18n="about_body">Me interesa colaborar en equipos que valoren la comunicación, el aprendizaje continuo y la resolución concreta de problemas. Mi experiencia previa liderando operaciones me dio organización, autonomía y orientación al cliente.</p>
+            <div class="profile-facts">
+              <div><i class="fa-solid fa-location-dot"></i><span><strong data-i18n="fact_location_label">Ubicación</strong><small data-i18n="fact_location_value">Florianópolis, Brasil · remoto</small></span></div>
+              <div><i class="fa-solid fa-language"></i><span><strong data-i18n="fact_languages_label">Idiomas</strong><small data-i18n="fact_languages_value">Español nativo · Inglés B2 · Portugués B2</small></span></div>
+              <div><i class="fa-solid fa-briefcase"></i><span><strong data-i18n="fact_focus_label">Enfoque</strong><small data-i18n="fact_focus_value">Aplicaciones web y productos digitales</small></span></div>
+            </div>
+            <div class="cv-actions">
+              <a class="text-link" data-i18n="download_cv_es" download="CV-Carlos-Klema-Espanol" href="documents/CV-CarlosKlema_Español.pdf"><i class="fa-solid fa-arrow-down"></i> Descargar CV en español</a>
+              <a class="text-link" data-i18n="download_cv_en" download="CV-Carlos-Klema-English" href="documents/CV-CarlosKlema_English.pdf"><i class="fa-solid fa-arrow-down"></i> Download CV in English</a>
             </div>
           </div>
         </div>
-        <a
-          download="CV-CarlosKlema-SPANISH"
-          href="documents/CV-CarlosKlema_Español.pdf"
-        >
-          <button data-i18n="download_cv_es">
-            Download CV in Spanish <i class="fa-solid fa-download"></i>
-            <span class="overlay"></span>
-          </button>
-        </a>
-        <a
-          download="CV-Carlos-Klema-English"
-          href="documents/CV-CarlosKlema_English.pdf"
-        >
-          <button data-i18n="download_cv_en">
-            Download CV in English <i class="fa-solid fa-download"></i>
-            <span class="overlay"></span>
-          </button>
-        </a>
-      </div>
-    </section>
-    <!-- SECCION SKILLS -->
-    <section class="skills" id="skills">
-      <div class="contenido-seccion">
-        <h2 data-i18n="skills2">Skills</h2>
-        <div class="fila">
-          <!-- Technical Skill -->
-          <div class="col">
-            <h3 data-i18n="technical_skills">Technical Skills</h3>
-            <div class="skill">
-              <span>JavaScript</span>
-              <div class="barra-skill">
-                <div class="progreso">
-                  <span>76%</span>
-                </div>
-              </div>
-            </div>
-            <div class="skill">
-              <span>Java</span>
-              <div class="barra-skill">
-                <div class="progreso">
-                  <span>40%</span>
-                </div>
-              </div>
-            </div>
-            <div class="skill">
-              <span>HTML/XML &amp; CSS</span>
-              <div class="barra-skill">
-                <div class="progreso">
-                  <span>75%</span>
-                </div>
-              </div>
-            </div>
-            <div class="skill">
-              <span>React-Redux</span>
-              <div class="barra-skill">
-                <div class="progreso">
-                  <span>75%</span>
-                </div>
-              </div>
-            </div>
-            <div class="skill">
-              <span>Node.js-Express</span>
-              <div class="barra-skill">
-                <div class="progreso">
-                  <span>85%</span>
-                </div>
-              </div>
-            </div>
-            <div class="skill">
-              <span>PostgreSQL-Sequelize</span>
-              <div class="barra-skill">
-                <div class="progreso">
-                  <span>82%</span>
-                </div>
-              </div>
-            </div>
-            <div class="skill">
-              <span>WebSockets</span>
-              <div class="barra-skill">
-                <div class="progreso">
-                  <span>70%</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Professional Skills -->
-          <div class="col">
-            <h3 data-i18n="professional_skills">Professional Skills</h3>
-            <div class="skill">
-              <span data-i18n="comunication">Comunication</span>
-              <div class="barra-skill">
-                <div class="progreso">
-                  <span>79%</span>
-                </div>
-              </div>
-            </div>
-            <div class="skill">
-              <span data-i18n="team_work">Teamwork</span>
-              <div class="barra-skill">
-                <div class="progreso">
-                  <span>73%</span>
-                </div>
-              </div>
-            </div>
-            <div class="skill">
-              <span data-i18n="creativity">Creativity</span>
-              <div class="barra-skill">
-                <div class="progreso">
-                  <span>85%</span>
-                </div>
-              </div>
-            </div>
-            <div class="skill">
-              <span data-i18n="dedication">Dedication</span>
-              <div class="barra-skill">
-                <div class="progreso">
-                  <span>95%</span>
-                </div>
-              </div>
-            </div>
-            <div class="skill">
-              <span data-i18n="project_managment">Project Management</span>
-              <div class="barra-skill">
-                <div class="progreso">
-                  <span>90%</span>
-                </div>
-              </div>
-            </div>
+      </section>
+
+      <section class="section skills-section" id="habilidades">
+        <div class="section-inner">
+          <div class="section-heading centered reveal"><p class="section-kicker" data-i18n="skills_kicker">Stack</p><h2 data-i18n="skills_title">Herramientas para construir de punta a punta.</h2></div>
+          <div class="skill-groups">
+            <article class="skill-group reveal"><div class="skill-icon"><i class="fa-solid fa-window-maximize"></i></div><h3 data-i18n="frontend_title">Front-end</h3><p data-i18n="frontend_description">Interfaces responsivas, estados previsibles y experiencias web rápidas.</p><ul><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Redux</li><li>HTML &amp; CSS</li><li>Angular</li></ul></article>
+            <article class="skill-group reveal"><div class="skill-icon"><i class="fa-solid fa-server"></i></div><h3 data-i18n="backend_title">Back-end</h3><p data-i18n="backend_description">APIs, autenticación, lógica de negocio y comunicación en tiempo real.</p><ul><li>Node.js</li><li>Express</li><li>Socket.io</li><li>JWT</li><li>Auth0</li><li>Firebase Cloud Messaging</li></ul></article>
+            <article class="skill-group reveal"><div class="skill-icon"><i class="fa-solid fa-database"></i></div><h3 data-i18n="data_title">Datos y trabajo en equipo</h3><p data-i18n="data_description">Modelado de datos, colaboración ágil y control de versiones.</p><ul><li>PostgreSQL</li><li>Sequelize</li><li>Git &amp; GitHub</li><li>Scrum</li><li>Slack</li><li>Discord</li></ul></article>
           </div>
         </div>
-      </div>
-    </section>
-    <!-- SECCION CURRICULUM -->
-    <section class="curriculum" id="curriculum">
-      <div class="contenido-seccion">
-        <h2 data-i18n="curriculum2">Curriculum</h2>
-        <div class="fila">
-          <div class="col izquierda">
-            <h3 data-i18n="education">Education</h3>
-            <div class="item izq">
-              <h4 data-i18n="full_stack_developer">Full Stack Developer</h4>
-              <span class="casa">HENRY Bootcamp</span>
-              <span class="fecha" data-i18n="henry_date"
-                >Ago. 2023 - Nov. 2023</span
-              >
-              <p data-i18n="henry_description">
-                I successfully graduated from the HENRY Bootcamp, an intensive
-                program that transformed me into a proficient Full Stack
-                Developer. I gained key skills in JavaScript, React, Redux,
-                Sequelize, PostgreSQL, Express, and Node.js, focusing on
-                hands-on development of complete web applications. Collaborative
-                experience on real-world projects provided me with a solid
-                foundation to confidently and effectively tackle challenges in
-                web development.
-              </p>
-              <div class="conectori">
-                <div class="circuloi"></div>
-              </div>
-            </div>
-            <div class="item izq">
-              <h4 data-i18n="education_level">Bachelor in Natural Sciences</h4>
-              <span class="casa">Instituto Parroquial Bernardo D'Elia</span>
-              <span class="fecha">2012 - 2018</span>
-              <p data-i18n="education_description">
-                I successfully completed my secondary education, earning a
-                Bachelor's degree in Natural Sciences. This achievement reflects
-                my dedication and passion for exploring the world of sciences.
-                Now, with a strong academic foundation in natural sciences, I am
-                prepared to apply my knowledge and skills in professional
-                settings and tackle innovative challenges with a scientific
-                perspective.
-              </p>
-              <div class="conectori">
-                <div class="circuloi"></div>
-              </div>
-            </div>
-            <div class="item izq">
-              <h4 data-i18n="waiting">Waiting for knowledge...</h4>
-              <span class="casa">Empty</span>
-              <span class="fecha">Emty</span>
-              <p>mt</p>
-              <div class="conectori">
-                <div class="circuloi"></div>
-              </div>
-            </div>
+      </section>
+
+      <section class="section experience" id="experiencia">
+        <div class="section-inner">
+          <div class="section-heading reveal"><p class="section-kicker" data-i18n="experience_kicker">Trayectoria</p><h2 data-i18n="experience_title">Experiencia que conecta tecnología, operación y personas.</h2></div>
+          <div class="timeline">
+            <article class="timeline-item reveal"><div class="timeline-date">2024</div><div class="timeline-card"><p class="timeline-type" data-i18n="experience_freelance_type">Desarrollo freelance</p><h3 data-i18n="experience_san_title">Pizzería San Cayetano</h3><p data-i18n="experience_san_body">Desarrollo de una SPA informativa y catálogo digital. Organicé productos por categoría, trabajé los recursos visuales y amplié mi stack con Angular.</p><div class="tag-list"><span>Angular</span><span>TypeScript</span><span>UX</span></div></div></article>
+            <article class="timeline-item reveal"><div class="timeline-date">2023 — 2024</div><div class="timeline-card"><p class="timeline-type" data-i18n="experience_freelance_type">Desarrollo freelance</p><h3>Tiendas Locales</h3><p data-i18n="experience_tiendas_body">Participé en una plataforma PWA para que comercios y profesionales locales gestionen su presencia online. Implementé flujos con Redux, CRUD y modelos de datos, formularios validados, chat y notificaciones en tiempo real.</p><div class="tag-list"><span>React</span><span>Node.js</span><span>PostgreSQL</span><span>Socket.io</span></div></div></article>
+            <article class="timeline-item reveal"><div class="timeline-date">2023</div><div class="timeline-card"><p class="timeline-type" data-i18n="experience_education_type">Formación y acompañamiento</p><h3 data-i18n="experience_ta_title">Teaching Assistant · Henry</h3><p data-i18n="experience_ta_body">Acompañé a estudiantes Full Stack: resolví dudas técnicas, facilité espacios de pair programming y ayudé a fortalecer el trabajo colaborativo.</p><div class="tag-list"><span>Mentoría</span><span>Pair programming</span><span>Comunicación</span></div></div></article>
+            <article class="timeline-item reveal"><div class="timeline-date">2018 — 2022</div><div class="timeline-card"><p class="timeline-type" data-i18n="experience_operations_type">Operaciones y liderazgo</p><h3 data-i18n="experience_restaurant_title">Di Metro · Camarero y encargado</h3><p data-i18n="experience_restaurant_body">Gestioné turnos, equipo, stock, proveedores y caja en un entorno de atención al público. Esa experiencia reforzó mi capacidad para priorizar, coordinar y responder con calma.</p><div class="tag-list"><span data-i18n="tag_leadership">Liderazgo</span><span data-i18n="tag_operations">Operaciones</span><span data-i18n="tag_service">Servicio al cliente</span></div></div></article>
           </div>
-          <div class="col derecha">
-            <h3 data-i18n="work_experiences">Work experiences</h3>
-            <div class="item der">
-              <h4 data-i18n="full_stack_developer">Full Stack Developer</h4>
-              <span class="casa" data-i18n="freelance_pizzeria"
-                >Freelance (Pizzeria Website "SanCayetano")</span
-              >
-              <span class="fecha" data-i18n="sancayetano_data"
-                >Feb. 2024 - In process</span
-              >
-              <p data-i18n="sancayetano_description">
-                Informational SPA about all the products offered by a famous
-                pizzeria in my hometown and general information about it.<br />
-              </p>
-              <br />
-              <strong data-i18n="challenges_and_responsabilities"
-                >Challenges and Responsibilities:</strong
-              ><br />
-              <br />
-              <p data-i18n="sancayetano_responsabilities">
-                Learn new technologies like Angular and Photoshop<br />
-                Create a list of all products, categorize them, and display the
-                ordered information on the page.<br />
-                Create or modificate all the images on the site.
-              </p>
-              <div class="conectord">
-                <div class="circulod"></div>
-              </div>
-            </div>
-            <div class="item der">
-              <h4 data-i18n="full_stack_developer">Full Stack Developer</h4>
-              <span class="casa">Freelance (TiendasLocales)</span>
-              <span class="fecha" data-i18n="tiendaslocales_data">Dec. 2023 - In process</span>
-              <p data-i18n="tiendaslocales_description">
-                In my role as a Full Stack Developer, I participated in the
-                development of an innovative web platform designed to connect
-                and empower local businesses in a city of 15,000 inhabitants.
-                The central goal of this project was to create a virtual space
-                that encouraged seamless interaction between residents and local
-                merchants, emulating the experience of an online shopping
-                dedicated to the community.<br /></p>
-                <br />
-                <strong data-i18n="challenges_and_responsabilities">Challenges and Responsibilities:</strong><br />
-                <br />
-                <p data-i18n="CyR_tiendaslocales_1">CRUD of Models in the Database with their routes and
-                controllers.<br /></p>
-                <p data-i18n="CyR_tiendaslocales_2">Front-back connection and distribution of information on the
-                website through Redux.<br /></p>
-                <p data-i18n="CyR_tiendaslocales_3">InApp notifications with Socket.IO.<br /></p>
-                <p data-i18n="CyR_tiendaslocales_4">Push notifications with FCM.<br /></p>
-                <p data-i18n="CyR_tiendaslocales_5">Communication system with ChatEngine.<br /></p>
-                <p data-i18n="CyR_tiendaslocales_6">Creation of Forms with Validations.<br /></p>
-                <p data-i18n="CyR_tiendaslocales_7">Combined filters and search bar.<br /></p>
-              <div class="conectord">
-                <div class="circulod"></div>
-              </div>
-            </div>
-            <div class="item der">
-              <h4 data-i18n="full_stack_developer">Full Stack Developer</h4>
-              <span class="casa" data-i18n="">HENRY (final proyect). "LoCanjeamos?"</span>
-              <span class="fecha" data-i18n="locanjeamos">Oct. 2023 - Nov.2023</span>
-              <p data-i18n="locanjeamos_description">
-                I actively participated in a collaborative team with the aim of
-                addressing a specific economic need in Argentina: the exchange
-                of items. As an integral part of this effort, I contributed to
-                the design and development of an innovative Single Page
-                Application (SPA) in the format of a Progressive Web App
-                (PWA).<br /></p>
-                <br />
-                <strong data-i18n="challenges_and_responsabilities">Challenges and Responsibilities:</strong><br />
-                <br />
-                <p data-i18n="CyR_locanjeamos_1">Chat system with Socket.io.<br /></p>
-                <p data-i18n="CyR_locanjeamos_2">InApp notifications with Socket.io.<br /></p>
-                <p data-i18n="CyR_locanjeamos_3">Matchmaking system.<br /></p>
-                <p data-i18n="CyR_locanjeamos_4">Back-Front connection using Redux.<br /></p>
-                <p data-i18n="CyR_locanjeamos_5">Implementation of combined filters and search bar.<br /></p>
-              <div class="conectord">
-                <div class="circulod"></div>
-              </div>
-            </div>
-            <div class="item der">
-              <h4 data-i18n="restaurant_manager">Restaurant Manager</h4>
-              <span class="casa">Di Metro</span>
-              <span class="fecha">2021 - 2022</span>
-              <p data-i18n="Restaurant_manager_description">
-                In my previous role as a restaurant manager, I played a crucial
-                role in efficiently managing daily operations. I supervised and
-                led staff, ensuring high-quality service and a positive customer
-                experience. My responsibilities also included handling product
-                stock, coordinating with suppliers to ensure timely supplies, as
-                well as managing and reconciling cash transactions.
-                Additionally, I was in charge of completing and maintaining
-                records related to financial transactions and resource
-                management. These responsibilities showcase my ability to lead
-                teams, manage resources, and ensure operational efficiency in a
-                dynamic restaurant environment.
-              </p>
-              <div class="conectord">
-                <div class="circulod"></div>
-              </div>
-            </div>
-            <div class="item der">
-              <h4 data-i18n="waiter">Waiter</h4>
-              <span class="casa">Di Metro</span>
-              <span class="fecha">2018 - 2021</span>
-              <p data-i18n="waiter_description">
-                During my experience as a waiter, I took on additional roles as
-                a receptionist and head waiter, enhancing my contribution to the
-                team. As a waiter, I provided attentive and efficient service,
-                ensuring a positive experience for customers. Additionally, I
-                performed receptionist duties, managing reservations, answering
-                calls, and providing key information to diners. In my role as
-                head waiter, I coordinated staff tasks, ensuring efficiency in
-                service and customer satisfaction. This combination of skills
-                reflects my versatility and commitment to customer service
-                excellence in various aspects of the restaurant environment.
-              </p>
-              <div class="conectord">
-                <div class="circulod"></div>
-              </div>
-            </div>
+          <div class="credentials reveal">
+            <div><i class="fa-solid fa-certificate"></i><span><strong data-i18n="credential_henry_title">Full Stack Web Developer · Henry</strong><small data-i18n="credential_henry_value">Bootcamp intensivo de 800 horas · 2023</small></span></div>
+            <div><i class="fa-solid fa-language"></i><span><strong data-i18n="credential_language_title">Comunicación multilingüe</strong><small data-i18n="credential_language_value">Español nativo · Inglés B2 · Portugués B2</small></span></div>
           </div>
         </div>
-      </div>
-    </section>
-    <!-- SECCION PORTFOLIO -->
-    <section class="portfolio" id="portfolio">
-      <div class="contenido-seccion">
-        <h2>PORTFOLIO</h2>
-        <div class="galeria">
-          <div class="proyecto" id="proyecto1">
-            <a href="#">
-              <img alt="" src="img/p1.jpg" />
-            </a>
-            <div class="overlay" onclick="mostrarOpciones('proyecto1')">
-              <h3>LoCanjeamos?</h3>
-              <h4>Web App</h4>
-              <p data-i18n="haz_click">Haz click para abrir</p>
-              <div class="opciones" id="opcionesProyecto1">
-                <a
-                  class="boton-opcion"
-                  href="https://github.com/SantinoMantineo/Lo-Canjeamos"
-                  target="_blank"
-                  >GitHub<i class="fa-brands fa-github"></i
-                ></a>
-                <div class="opciones-divider"></div>
-                <a
-                  class="boton-opcion"
-                  href="https://locanjeamos.com.ar/#/login"
-                  target="_blank"
-                  data-i18n="web_site"
-                  >Sitio web<i class="fa-solid fa-arrows-rotate"></i
-                ></a>
-              </div>
-            </div>
-          </div>
-          <div class="proyecto" id="proyecto2">
-            <img alt="" src="img/p2.png" />
-            <div class="overlay" onclick="mostrarOpciones('proyecto2')">
-              <h3>TiendasLocales</h3>
-              <h4 data-i18n="web_app">Web App</h4>
-              <p data-i18n="haz_click">Haz click para abrir</p>
-              <div class="opciones" id="opcionesProyecto2">
-                <a
-                  class="boton-opcion"
-                  href="https://github.com/maxivalli/TiendasLocales"
-                  target="_blank"
-                  >GitHub<i class="fa-brands fa-github"></i
-                ></a>
-                <div class="opciones-divider"></div>
-                <a
-                  class="boton-opcion"
-                  href="https://www.tiendaslocales.com.ar/"
-                  target="_blank"
-                  data-i18n="web_site"
-                  >Sitio web<i class="fa-solid fa-arrows-rotate"></i
-                ></a>
-              </div>
-            </div>
-          </div>
-          <div class="proyecto" id="proyecto3">
-            <img alt="" src="img/p3.jpg" />
-            <div class="overlay" onclick="mostrarOpciones('proyecto3')">
-              <h3>Pizzeria San Cayetano</h3>
-              <h4 data-i18n="web_page">Web Page</h4>
-              <p data-i18n="haz_click">Haz click para abrir</p>
-              <div class="opciones" id="opcionesProyecto2">
-                <a
-                  class="boton-opcion"
-                  href="https://github.com/DoutNik/San-Cayetano-Web"
-                  target="_blank"
-                  >GitHub<i class="fa-brands fa-github"></i
-                ></a>
-                <div class="opciones-divider"></div>
-                <a class="boton-opcion" href="" target="_blank" data-i18n="web_site"
-                  >Sitio web<i class="fa-solid fa-arrows-rotate"></i
-                ></a>
-              </div>
-            </div>
+      </section>
+
+      <section class="section projects" id="proyectos">
+        <div class="section-inner">
+          <div class="projects-header reveal"><div class="section-heading"><p class="section-kicker" data-i18n="projects_kicker">Portfolio</p><h2 data-i18n="projects_title">Proyectos seleccionados.</h2></div><a class="text-link" href="https://github.com/DoutNik?tab=repositories" rel="noopener noreferrer" target="_blank"><span data-i18n="all_repositories">Todos los repositorios</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+          <div class="projects-grid">
+            <article class="project-card project-featured reveal"><div class="project-image"><img alt="Vista previa de Tiendas Locales" src="img/p2.png" /></div><div class="project-content"><p class="project-label" data-i18n="project_collaborative">Proyecto colaborativo</p><h3>Tiendas Locales</h3><p data-i18n="project_tiendas_description">PWA para impulsar comercios de comunidades locales con presencia online, mensajería y notificaciones.</p><div class="tag-list"><span>React</span><span>Redux</span><span>Node.js</span><span>PostgreSQL</span></div><div class="project-links"><a href="https://github.com/maxivalli/TiendasLocales" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a><a href="https://www.tiendaslocales.com.ar/" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="live_site">Sitio web</span></a></div></div></article>
+            <article class="project-card project-featured reveal"><div class="project-image"><img alt="Vista previa de LoCanjeamos" src="img/p1.jpg" /></div><div class="project-content"><p class="project-label" data-i18n="project_collaborative">Proyecto colaborativo</p><h3>LoCanjeamos?</h3><p data-i18n="project_locanjeamos_description">PWA de economía circular que facilita el intercambio directo de artículos entre usuarios.</p><div class="tag-list"><span>React</span><span>Socket.io</span><span>Express</span><span>PostgreSQL</span></div><div class="project-links"><a href="https://github.com/SantinoMantineo/Lo-Canjeamos" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a><a href="https://locanjeamos.com.ar/#/login" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="live_site">Sitio web</span></a></div></div></article>
+            <article class="project-card reveal"><div class="project-symbol"><i class="fa-solid fa-pizza-slice"></i></div><div class="project-content"><p class="project-label" data-i18n="project_freelance">Proyecto freelance</p><h3>Pizzería San Cayetano</h3><p data-i18n="project_san_description">Catálogo digital y sitio informativo para una pizzería local.</p><div class="tag-list"><span>Angular</span><span>TypeScript</span></div><div class="project-links"><a href="https://github.com/DoutNik/San-Cayetano-Web" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a></div></div></article>
+            <article class="project-card reveal"><div class="project-symbol"><i class="fa-solid fa-map-location-dot"></i></div><div class="project-content"><p class="project-label" data-i18n="project_personal">Proyecto personal</p><h3>Villa Carlos Paz</h3><p data-i18n="project_vcp_description">Sitio informativo sobre turismo, cultura y espacios recreativos de Villa Carlos Paz.</p><div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><div class="project-links"><a href="https://github.com/DoutNik/Villa-Carlos-Paz" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a></div></div></article>
+            <article class="project-card reveal"><div class="project-symbol"><i class="fa-solid fa-user-astronaut"></i></div><div class="project-content"><p class="project-label" data-i18n="project_personal">Proyecto personal</p><h3>DoutNik</h3><p data-i18n="project_doutnik_description">Sitio personal desarrollado con TypeScript.</p><div class="tag-list"><span>TypeScript</span><span>Web</span></div><div class="project-links"><a href="https://github.com/DoutNik/DoutNik" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a></div></div></article>
+            <article class="project-card reveal"><div class="project-symbol"><i class="fa-solid fa-glasses"></i></div><div class="project-content"><p class="project-label" data-i18n="project_personal">Proyecto personal</p><h3>BlueLClothes</h3><p data-i18n="project_bluel_description">Proyecto de tienda online de lentes y accesorios.</p><div class="tag-list"><span>JavaScript</span><span>E-commerce</span></div><div class="project-links"><a href="https://github.com/DoutNik/BlueLClothes" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a></div></div></article>
           </div>
         </div>
-      </div>
-    </section>
-    <!-- footer -->
-    <footer>
-      <a class="arriba" href="#inicio">
-        <i class="fa-solid fa-angles-up"></i>
-      </a>
-      <div class="redes">
-        <a href="https://www.facebook.com/charly.klema.9/" target="_blank"
-          ><i class="fa-brands fa-facebook-f"></i
-        ></a>
-        <a href="https://twitter.com/charlyklema" target="_blank"
-          ><i class="fa-solid fa-x"></i
-        ></a>
-        <a href="https://github.com/DoutNik" target="_blank"
-          ><i class="fa-brands fa-github"></i
-        ></a>
-        <a href="https://www.linkedin.com/in/doutnik/" target="_blank"
-          ><i class="fa-brands fa-linkedin-in"></i
-        ></a>
-        <a href="https://www.instagram.com/charlyklema/" target="_blank"
-          ><i class="fa-brands fa-instagram"></i
-        ></a>
-      </div>
-    </footer>
-    <script>
-      function mostrarOpciones(proyectoId) {
-        var opciones = document
-          .getElementById(proyectoId)
-          .querySelector(".opciones");
-        opciones.style.display =
-          opciones.style.display === "flex" ? "none" : "flex";
-      }
-    </script>
-    <script src="i18n.js"></script>
-    <script src="script.js"></script>
+      </section>
+
+      <section class="contact" id="contacto">
+        <div class="contact-inner reveal"><p class="section-kicker" data-i18n="contact_kicker">Contacto</p><h2 data-i18n="contact_title">¿Tenés un desafío para construir?</h2><p data-i18n="contact_body">Estoy disponible para conversar sobre oportunidades, proyectos web y colaboraciones.</p><div class="contact-actions"><a class="button button-primary" href="mailto:carlosklema@hotmail.com"><i class="fa-solid fa-envelope"></i> <span data-i18n="contact_email">Escribirme por email</span></a><a class="button button-ghost" href="https://www.linkedin.com/in/doutnik/" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a></div></div>
+      </section>
+    </main>
+    <footer><p>© <span id="currentYear"></span> Carlos Emanuel Klema</p><a aria-label="Volver al inicio" href="#inicio"><i class="fa-solid fa-arrow-up"></i></a></footer>
+    <script src="i18n.js"></script><script src="script.js"></script>
   </body>
 </html>
+
